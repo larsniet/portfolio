@@ -50,7 +50,17 @@ DM_HID_PADS=0                 # turn HID pads off
 
 Het is zo'n tweehonderd regels. Ik heb het getest met Mario Kart 8 Deluxe en Super Mario Party Jamboree, met de 8BitDo naast een Xbox-controller, en elke knop en stick vergeleken met de log. De bekende beperking is dat het fabrikanten op naam overslaat (Microsoft, Sony, Nintendo) om te voorkomen dat een controller twee keer wordt uitgelezen, dus een MFi-pad van een andere fabrikant zou dubbel verschijnen. Het commentaar in het bestand zegt waar je die moet toevoegen.
 
-De PR staat nog open. Bijdragen aan een codebase die grotendeels uit C en Objective-C bestaat, na jaren TypeScript, was leuker dan ik had verwacht. De code is klein en direct, en de auteur heeft duidelijke regels: geen gamebestanden, geen keys, niets wat uit een game is gehaald, in welke wijziging dan ook.
+Bijdragen aan een codebase die grotendeels uit C en Objective-C bestaat, na jaren TypeScript, was leuker dan ik had verwacht. De code is klein en direct, en de auteur heeft duidelijke regels: geen gamebestanden, geen keys, niets wat uit een game is gehaald, in welke wijziging dan ook.
+
+## Update: wat er met de PR gebeurde
+
+Twee dagen later heeft de auteur hem in main gezet als `a5281d01`, met mij als co-auteur, en drie dingen aangepast. De lijst met fabrikanten werd vervangen door Apple's `supportsHIDDevice:`-check, elke stick kreeg één ronde dead zone, en een pad van een andere fabrikant krijgt nu een logregel die naar `DM_HID_LOG` en `DM_HID_MAP` verwijst.
+
+Die check maakte mijn eigen controller kapot. `supportsHIDDevice:` zegt ja tegen de Ultimate 2C, maar GameController geeft hem nooit echt door, dus kwam er van geen van beide kanten input. De check betekent "ik ken dit soort apparaat", niet "ik geef je er een controller voor".
+
+Dus opende ik een [tweede PR](https://github.com/seedds/nxnative/pull/859). De auteur stelde voor om de check als hint te behandelen: wacht twee seconden tot GameController de pad oppakt, en lees hem als HID als dat nooit gebeurt. Dat heb ik gebouwd, getest met een Xbox-controller en twee 8BitDo's tegelijk, en het is in main gekomen als `463d21f7`. Pads van Microsoft, Sony en Nintendo slaan het wachten over, omdat hun namen niet betrouwbaar overeenkomen. De PowerA-, GameSir- en Stadia-controllers die anderen hadden gemeld, werken nu ook.
+
+Het maakte wel iets kapot voor iemand anders. Een Keychron-toetsenbordontvanger die zich ook als gamepad meldt, werd ineens speler 1. De auteur had dat dezelfde dag opgelost: een HID-pad doet nu pas mee bij de eerste knopdruk, en een toetsenbordontvanger drukt nooit op een knop.
 
 ## Het deel waar ik over blijf twijfelen
 
@@ -76,4 +86,4 @@ ARM-binaries native draaien met een dunne compatibiliteitslaag is een betere aan
 
 Ik denk ook dat de beste manier om zo'n project aan de goede kant van de lijn te houden, is dat mensen die om die lijn geven eraan meedoen. De auteur trekt hem al duidelijk. Ik help liever met controllerondersteuning dan dat ik van een afstand toekijk en klaag.
 
-Ik heb geen schoon antwoord. Ik heb een werkende controller en een open PR. Daar moet het voorlopig mee doen.
+Ik heb geen schoon antwoord. Ik heb een werkende controller en mijn naam op twee commits in main. Daar moet het voorlopig mee doen.

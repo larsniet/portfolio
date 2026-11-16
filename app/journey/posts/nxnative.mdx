@@ -50,7 +50,17 @@ DM_HID_PADS=0                 # turn HID pads off
 
 It's about two hundred lines. I tested it with Mario Kart 8 Deluxe and Super Mario Party Jamboree with the 8BitDo next to an Xbox controller, checking every button and stick against the log. The known limit is that it skips vendors by name (Microsoft, Sony, Nintendo) to avoid reading a controller twice, so an MFi pad from another vendor would show up twice. The comment in the file says where to add it.
 
-The PR is still open. Contributing to a codebase that is mostly C and Objective-C after years of TypeScript was more fun than I expected. The code is small and direct, and the author has clear rules: no game files, no keys, nothing extracted from a game in any change.
+Contributing to a codebase that is mostly C and Objective-C after years of TypeScript was more fun than I expected. The code is small and direct, and the author has clear rules: no game files, no keys, nothing extracted from a game in any change.
+
+## Update: what happened to the PR
+
+Two days later the author merged it into main as `a5281d01`, with me as co-author, and changed three things. The vendor list was replaced by Apple's `supportsHIDDevice:` check, each stick got one round dead zone, and a pad from another vendor now gets a log line pointing to `DM_HID_LOG` and `DM_HID_MAP`.
+
+That check broke my own controller. `supportsHIDDevice:` says yes for the Ultimate 2C, but GameController never actually hands it over, so it got no input from either side. The check means "I know this kind of device", not "I'll give you a controller for it".
+
+So I opened a [second PR](https://github.com/seedds/nxnative/pull/859). The author suggested treating the check as a hint: wait two seconds for GameController to list the pad, and read it as HID if it never does. I built that, tested it with an Xbox controller and two 8BitDos at the same time, and it landed as `463d21f7`. Microsoft, Sony and Nintendo pads skip the wait, because their names don't reliably match. The PowerA, GameSir and Stadia controllers other people had reported work now too.
+
+It did break something for someone else. A Keychron keyboard receiver that also reports itself as a gamepad suddenly became player 1. The author fixed that the same day: a HID pad now only joins at its first button press, and a keyboard receiver never presses one.
 
 ## The part I keep going back and forth on
 
@@ -76,4 +86,4 @@ Running ARM binaries natively with a thin compatibility layer is a better approa
 
 I also think the best way to keep a project like this on the right side of the line is for people who care about that line to be part of it. The author already draws it clearly. I'd rather help with controller support than watch from a distance and complain.
 
-I don't have a clean answer. I have a working controller and an open PR. That will have to do for now.
+I don't have a clean answer. I have a working controller and my name on two commits in main. That will have to do for now.
