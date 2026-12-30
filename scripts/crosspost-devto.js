@@ -37,6 +37,11 @@ function fmField(key) {
   return m ? m[1] : "";
 }
 
+if (fmField("crosspost") === "false") {
+  console.log(`Skipping ${file} (crosspost: false)`);
+  process.exit(0);
+}
+
 const title = fmField("title");
 const summary = fmField("summary");
 const image = fmField("image");

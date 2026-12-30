@@ -38,6 +38,10 @@ async function publishPost(file, retries = 5) {
   }
 
   const [, fm, body] = fmMatch;
+  if (fmField(fm, "crosspost") === "false") {
+    console.log(`  Skipping (crosspost: false)`);
+    return;
+  }
   const title = fmField(fm, "title");
   const summary = fmField(fm, "summary");
   const slug = path.basename(file, ".mdx");
