@@ -1,0 +1,68 @@
+---
+title: "Albatros Noordwijk: a website for a 1950s lifeboat"
+publishedAt: "2026-12-30"
+summary: "The Albatros is a teak lifeboat from the 1950s that takes people out to sea from the beach of Noordwijk, kept afloat by volunteers and donors. I built its new website, around the one question everybody has: are they sailing today?"
+image: "/images/albatros-noordwijk.webp"
+featured: true
+---
+
+# Albatros Noordwijk: a website for a 1950s lifeboat
+
+The Albatros is a teak lifeboat of about nine metres, built in Katwijk in the 1950s. From 1964 on, skipper Jo van der Lippe used it to take people out to sea from the beach of Noordwijk, and he kept doing that for more than 55 years. When the boat came up for sale, Arjan van der Niet and Paul Lenten bought it, restored it with a group of volunteers and set up a foundation to keep it sailing. Since 2024 it's back on the water.
+
+Arjan is my dad, and he's the skipper now. I built the foundation's new website: [albatrosnoordwijk.nl](https://www.albatrosnoordwijk.nl/).
+
+<Screenshots>
+  <Screenshot src="/images/albatros-home.webp" alt="Homepage of Albatros Noordwijk on a phone, with the sailing status above the title" />
+  <Screenshot src="/images/albatros-booking.webp" alt="First question of the trip request form: what kind of trip would you like?" />
+  <Screenshot src="/images/albatros-history.webp" alt="History page of Albatros Noordwijk on a phone" />
+</Screenshots>
+
+## Are they sailing today?
+
+That's the question the site has to answer first. The boat only goes out when wind, waves and weather allow it, and the skipper decides on the day itself. So the sailing status sits in the hero, designed as a slightly tilted postcard. On a phone it even comes before the title.
+
+It has three states: sailing, maybe, not sailing. The skipper picks one in the CMS and can add a short note.
+
+The important part is what happens when nobody updates it. A status from yesterday that still says "we're sailing" is worse than no status at all. So a report only counts if its date is today, in Dutch time. Otherwise the site says there is no report yet. Outside the season it tells you when the next one starts.
+
+## One question per screen
+
+Visitors can also request a trip for their own occasion. A family reunion, a day out with colleagues, a film shoot, a school trip, or scattering someone's ashes at sea.
+
+Those are very different moments, but they need the same four answers: what kind of trip, when, how many people, and how to reach you. I made mockups of three directions for that form and went with the simplest one. One question per screen, big buttons, and a way back to the previous question.
+
+It's a request, not a booking. The skipper looks at the weather, the tide and the crew, and then gets in touch to agree on a date. No payment, no calendar full of promises the sea can't keep.
+
+## A postcard from Noordwijk
+
+The design had to feel like the boat: warm, local and a bit nostalgic. Never corporate, never "tech".
+
+That became a sun-bleached paper background, navy, and coral for the buttons. Fraunces for the headings. Old photos get a cream frame like a postcard. Many visitors are older and most of them are on a phone, often outside in bright light, so contrast and text size mattered more than anything clever.
+
+## How it's built
+
+```plaintext
+albatrosnoordwijk.nl
+├── Next.js 16         pages are prerendered and cached
+├── Tailwind 4         with shadcn/ui as the base
+├── Sanity             news, pages, sponsors, sailing status
+├── Resend             trip requests, contact form, newsletter
+└── Vercel             hosting, BotID against spam
+```
+
+The old site ran on Webflow. A migration script moved 91 news posts, the pages, the sponsors and the PDFs to Sanity, so nothing had to be copied by hand.
+
+Everything the volunteers need to change is in Sanity, with Dutch labels. When they publish something, a webhook clears the cache and the next visitor sees the new version. The sailing status is also cached for just a minute, in case a webhook goes missing. That's the one thing on the site that can't be old.
+
+The site is available in Dutch, English and German. News that hasn't been translated yet just shows up in Dutch.
+
+## Lessons learned
+
+Don't guess someone's language. The first multilingual version looked at the browser language and redirected you. Sounds helpful, until someone shares a Dutch link in a group chat and it opens in another language for half the group. Now a link opens in the language it was shared in, unless you've picked one yourself.
+
+Seasons are sneaky. The request form blocked dates in the past, which seemed fine, until it was winter and it happily offered today. The boat was in storage. The form now follows the sailing season, and the season repeats every year without anyone having to update it.
+
+And watch your videos to the end. The source file for the hero video turned out to have 45 seconds of black after the footage.
+
+The Albatros is in its winter berth right now. The new season starts on May 1st. Only donors can sail along, and a one-time donation counts, so if you're ever in Noordwijk: [have a look if they're sailing](https://www.albatrosnoordwijk.nl/en).

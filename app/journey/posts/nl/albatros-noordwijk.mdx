@@ -1,0 +1,68 @@
+---
+title: "Albatros Noordwijk: een website voor een reddingsloep uit de jaren vijftig"
+publishedAt: "2026-12-30"
+summary: "De Albatros is een teakhouten reddingsloep uit de jaren vijftig die vanaf het strand van Noordwijk de zee op gaat, in de vaart gehouden door vrijwilligers en donateurs. Ik bouwde de nieuwe website, rond de ene vraag die iedereen heeft: varen ze vandaag?"
+image: "/images/albatros-noordwijk.webp"
+featured: true
+---
+
+# Albatros Noordwijk: een website voor een reddingsloep uit de jaren vijftig
+
+De Albatros is een teakhouten reddingsloep van ongeveer negen meter, in de jaren vijftig gebouwd in Katwijk. Vanaf 1964 nam schipper Jo van der Lippe er mensen mee de zee op vanaf het strand van Noordwijk, en dat bleef hij ruim 55 jaar doen. Toen de boot te koop kwam, kochten Arjan van der Niet en Paul Lenten hem, knapten hem met een groep vrijwilligers op en richtten een stichting op om hem in de vaart te houden. Sinds 2024 vaart hij weer.
+
+Arjan is mijn vader, en hij is nu de schipper. Ik bouwde de nieuwe website van de stichting: [albatrosnoordwijk.nl](https://www.albatrosnoordwijk.nl/).
+
+<Screenshots>
+  <Screenshot src="/images/albatros-home.webp" alt="Homepage van Albatros Noordwijk op een telefoon, met het vaarbericht boven de titel" />
+  <Screenshot src="/images/albatros-booking.webp" alt="Eerste vraag van het aanvraagformulier: wat voor vaart wil je maken?" />
+  <Screenshot src="/images/albatros-history.webp" alt="Geschiedenispagina van Albatros Noordwijk op een telefoon" />
+</Screenshots>
+
+## Varen ze vandaag?
+
+Dat is de vraag die de site als eerste moet beantwoorden. De boot gaat alleen de zee op als wind, golven en weer het toelaten, en dat beslist de schipper op de dag zelf. Daarom staat het vaarbericht in de hero, als een ansichtkaart die een beetje scheef hangt. Op een telefoon staat het zelfs boven de titel.
+
+Er zijn drie standen: we varen, onder voorbehoud, we varen niet. De schipper kiest er een in het CMS en kan er een korte toelichting bij zetten.
+
+Het belangrijkste is wat er gebeurt als niemand het bijwerkt. Een bericht van gisteren waar nog steeds "we varen" staat, is erger dan geen bericht. Een vaarbericht telt dus alleen als de datum vandaag is, in Nederlandse tijd. Anders zegt de site dat er nog geen bericht is. Buiten het seizoen lees je wanneer het volgende begint.
+
+## Eén vraag per scherm
+
+Bezoekers kunnen ook een vaart aanvragen voor hun eigen gelegenheid. Een familiereünie, een uitje met collega's, filmopnames, een schoolreis, of een asverstrooiing op zee.
+
+Dat zijn heel verschillende momenten, maar ze hebben dezelfde vier antwoorden nodig: wat voor vaart, wanneer, met hoeveel mensen, en hoe je te bereiken bent. Ik maakte mockups van drie richtingen voor dat formulier en koos de simpelste. Eén vraag per scherm, grote knoppen, en een weg terug naar de vorige vraag.
+
+Het is een aanvraag, geen boeking. De schipper kijkt naar het weer, het getij en de bemanning en neemt dan contact op om een datum af te spreken. Geen betaling, en geen agenda vol beloftes die de zee niet kan waarmaken.
+
+## Een ansichtkaart uit Noordwijk
+
+Het ontwerp moest voelen als de boot: warm, lokaal en een beetje nostalgisch. Nooit zakelijk, nooit "tech".
+
+Dat werd een achtergrond als door de zon gebleekt papier, marineblauw, en koraal voor de knoppen. Fraunces voor de koppen. Oude foto's krijgen een crèmekleurig kader, als een ansichtkaart. Veel bezoekers zijn wat ouder en de meesten zitten op hun telefoon, vaak buiten in fel licht. Contrast en lettergrootte waren dus belangrijker dan slimme trucjes.
+
+## Hoe het gebouwd is
+
+```plaintext
+albatrosnoordwijk.nl
+├── Next.js 16         pages are prerendered and cached
+├── Tailwind 4         with shadcn/ui as the base
+├── Sanity             news, pages, sponsors, sailing status
+├── Resend             trip requests, contact form, newsletter
+└── Vercel             hosting, BotID against spam
+```
+
+De oude site draaide op Webflow. Een migratiescript zette 91 nieuwsberichten, de pagina's, de sponsors en de pdf's over naar Sanity, zodat niets met de hand gekopieerd hoefde te worden.
+
+Alles wat de vrijwilligers moeten kunnen aanpassen staat in Sanity, met Nederlandse labels. Als ze iets publiceren, maakt een webhook de cache leeg en ziet de volgende bezoeker de nieuwe versie. Het vaarbericht blijft daarnaast maar een minuut in de cache, voor het geval een webhook niet aankomt. Dat is het enige op de site dat niet oud mag zijn.
+
+De site is er in het Nederlands, Engels en Duits. Nieuws dat nog niet vertaald is, verschijnt gewoon in het Nederlands.
+
+## Geleerde lessen
+
+Raad niet welke taal iemand spreekt. De eerste meertalige versie keek naar de browsertaal en stuurde je door. Klinkt handig, tot iemand een Nederlandse link in een groepsapp deelt en die bij de halve groep in een andere taal opent. Nu opent een link in de taal waarin hij gedeeld is, tenzij je er zelf een hebt gekozen.
+
+Seizoenen zijn verraderlijk. Het aanvraagformulier blokkeerde datums in het verleden, en dat leek prima, tot het winter was en het vrolijk vandaag aanbood. De boot lag in de stalling. Het formulier volgt nu het vaarseizoen, en dat seizoen herhaalt zich elk jaar zonder dat iemand iets hoeft bij te werken.
+
+En kijk je video's helemaal af. Het bronbestand van de herovideo bleek na de beelden nog 45 seconden zwart te hebben.
+
+De Albatros ligt nu in de winterstalling. Het nieuwe seizoen begint op 1 mei. Alleen donateurs mogen mee, en een eenmalige gift telt ook, dus als je een keer in Noordwijk bent: [kijk even of ze varen](https://www.albatrosnoordwijk.nl/).
